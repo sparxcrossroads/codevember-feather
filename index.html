@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d3320" />
+    <title>12 · Feather · Codevember 2026（本地版）</title>
+    <meta name="description" content="本地复刻：栖息的虹彩蜂鸟 / 树麻雀 · Three.js" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="loading">
+    <canvas id="c" class="pending"></canvas>
+    <a class="back" href="#">12 / Feather · 本地复刻</a>
+    <div class="plate"><div class="head"><b>12 Feather</b><i><a class="home" href="#">Codevember 2026 <span lang="ja">羽根</span></a> · <a class="home" href="#">本地复刻</a></i><i class="loading-label">Loading <span>…</span></i></div></div>
+    <button class="species" type="button" aria-label="切换鸟类"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13m-3-3 3 3-3 3" /><path d="M20 17H7m3-3-3 3 3 3" /></svg><span class="species-name">蜂鸟</span></button>
+    <button class="fs" type="button" aria-label="全屏（无文字）"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="in" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" /><path class="out" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4" /></svg></button>
+    <button class="gyro" type="button" aria-label="倾斜手机环视" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3.5" width="8" height="17" rx="2" transform="rotate(-18 12 12)" /><path d="M3 8.5a10 10 0 0 0 0 7M21 8.5a10 10 0 0 1 0 7" /></svg></button>
+    <script>
+      (function () {
+        var btn = document.querySelector('.species');
+        var label = btn.querySelector('.species-name');
+        var isSparrow = /(?:^|[?&])sparrow(?:[=&]|$)/.test(location.search);
+        label.textContent = isSparrow ? '麻雀' : '蜂鸟';
+        btn.title = isSparrow ? '当前：麻雀 · 点击切换为蜂鸟' : '当前：蜂鸟 · 点击切换为麻雀';
+        btn.setAttribute('aria-label', btn.title);
+        btn.addEventListener('click', function () {
+          var base = location.href.split('?')[0].split('#')[0];
+          location.href = base + (isSparrow ? '' : '?sparrow');
+        });
+      })();
+    </script>
+    <script src="./app.js"></script>
+  </body>
+</html>
